@@ -1,11 +1,10 @@
 package spok;
 
-import javax.swing.*;
 import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
+import javax.swing.*;
 
-/** Menggambar parse tree. Simpul yang belum diekspansi digambar putus-putus; simpul aktif (puncak tumpukan) diberi bingkai merah. */
 public final class TreePanel extends JPanel {
     private static final int SPASI = 90, GAP_Y = 48, MARGIN = 30, TINGGI_KOTAK = 22;
     private static final Map<String, Color> WARNA = new HashMap<>();

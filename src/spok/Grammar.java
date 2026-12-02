@@ -5,7 +5,6 @@ import java.util.*;
 public final class Grammar {
     private Grammar() {}
 
-    /** Satu aturan produksi  lhs -> rhs[0] rhs[1] ... */
     public static final class Aturan {
         public final int no;
         public final String lhs;
@@ -22,18 +21,14 @@ public final class Grammar {
         @Override public String toString() { return "R" + no + ": " + lhs + " \u2192 " + rhsTeks(); }
     }
 
-    // ------------------------------------------------------------------ S
     public static final String S = "KALIMAT";
 
-    // ------------------------------------------------------------------ V
     public static final List<String> V = List.of(
         "KALIMAT", "SUBJ", "PRED", "PRED_VT", "PRED_VI", "PRED_ADJ", "PRED_NOM",
         "PRED_NUM", "PRED_PREP", "OBJ", "KET", "FKET", "AUX", "FN", "FN_DASAR", "NH");
     public static final Set<String> V_SET = new HashSet<>(V);
 
     public static final Map<String, String> NAMA_V = new LinkedHashMap<>();
-
-    // ------------------------------------------------------------------ T
     public static final List<String> T = List.of(
         "pron", "nprop", "n", "nw", "num", "det", "vt", "vi",
         "adj", "deg", "adv", "asp", "neg", "negn", "prep", "conj");
@@ -42,7 +37,6 @@ public final class Grammar {
     public static final Map<String, String> NAMA_T = new LinkedHashMap<>();
     public static final Map<String, String> CONTOH_T = new LinkedHashMap<>();
 
-    // ------------------------------------------------------------------ P
     private static final String TEKS_ATURAN = """
         # --- Struktur kalimat dasar (S-P-O-K) ---
         KALIMAT -> SUBJ PRED
@@ -107,7 +101,6 @@ public final class Grammar {
     public static final List<Aturan> P;
     public static final Map<String, List<Aturan>> ATURAN_DARI = new LinkedHashMap<>();
 
-    // ------------------------------------------------------------------ fungsi S-P-O-K
     private static final Map<String, String> KODE_FUNGSI = new HashMap<>();
     public static final Map<String, String> NAMA_FUNGSI = new LinkedHashMap<>();
 
@@ -173,7 +166,6 @@ public final class Grammar {
         validasi();
     }
 
-    /** Kode fungsi (S/P/O/K) untuk simbol anak langsung dari KALIMAT; null bila bukan. */
     public static String kodeFungsi(String simbol) { return KODE_FUNGSI.get(simbol); }
 
     private static void validasi() {

@@ -1,10 +1,5 @@
 package spok;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -13,7 +8,6 @@ public final class Lexicon {
     private Lexicon() {}
 
     private static final Map<String, Set<String>> KAMUS = new HashMap<>();
-    private static final Set<String> TAMBAHAN = new HashSet<>();
     private static final Pattern TOKEN = Pattern.compile("[\\p{L}\\p{N}]+(?:[-'][\\p{L}\\p{N}]+)*");
     private static final Locale ID = Locale.forLanguageTag("id-ID");
 
@@ -74,34 +68,9 @@ public final class Lexicon {
         tambah("negn", "bukan");
         tambah("prep", "di ke dari pada untuk dengan bersama kepada dalam sampai tanpa");
         tambah("conj", "dan serta atau");
-
-        muatTambahan(Paths.get("kamus_tambahan.txt"));
     }
 
-    private static void muatTambahan(Path berkas) {
-        if (!Files.isRegularFile(berkas)) return;
-        try {
-            for (String baris : Files.readAllLines(berkas, StandardCharsets.UTF_8)) {
-                baris = baris.trim();
-                if (baris.isEmpty() || baris.startsWith("#") || !baris.contains("=")) continue;
-                String[] b = baris.split("=", 2);
-                String kata = b[0].trim().toLowerCase(ID);
-                for (String tag : b[1].split(",")) {
-                    tag = tag.trim();
-                    if (Grammar.T_SET.contains(tag)) {
-                        tambah(tag, kata);
-                        TAMBAHAN.add(kata);
-                    } else if (!tag.isEmpty()) {
-                        System.err.println("kamus_tambahan.txt: tag tidak dikenal '" + tag + "' untuk kata '" + kata + "'");
-                    }
-                }
-            }
-        } catch (IOException e) {
-            System.err.println("Gagal membaca kamus_tambahan.txt: " + e.getMessage());
-        }
-    }
 
-    // ------------------------------------------------------------------ tokenisasi
     public static List<String> tokenisasi(String kalimat) {
         List<String> hasil = new ArrayList<>();
         Matcher m = TOKEN.matcher(kalimat);
@@ -116,7 +85,6 @@ public final class Lexicon {
         return hasil;
     }
 
-    // ------------------------------------------------------------------ analisis satu kata
     public static Kata analisisKata(String teks, boolean awalKalimat) {
         String low = teks.toLowerCase(ID);
 
@@ -124,8 +92,7 @@ public final class Lexicon {
              return new Kata(teks, urut(Set.of("num")), "angka");
 
         Set<String> t = KAMUS.get(low);
-        if (t != null) 
-            return new Kata(teks, urut(t), TAMBAHAN.contains(low) ? "kamus tambahan" : "kamus");
+        if (t != null) return new Kata(teks, urut(t), "kamus");
 
         boolean kapital = Character.isUpperCase(teks.charAt(0));
         if (kapital && !awalKalimat) 
@@ -164,7 +131,6 @@ public final class Lexicon {
         return null;
     }
 
-    /** Urutkan himpunan tag mengikuti urutan terminal di Grammar.T agar tampilan stabil. */
     private static Set<String> urut(Set<String> tags) {
         Set<String> hasil = new LinkedHashSet<>();
         for (String x : Grammar.T) if (tags.contains(x)) hasil.add(x);

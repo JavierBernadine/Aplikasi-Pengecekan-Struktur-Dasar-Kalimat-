@@ -241,8 +241,7 @@ public final class Parser {
             h.kata.add(hk);
             if ("tebakan".equals(tokens.get(i).sumber))
                 h.catatan.add("Kata '" + hk.kata + "' tidak ada di kamus, ditebak sebagai "
-                        + (tokens.get(i).tags.contains("nprop") ? "nomina/nama" : "nomina")
-                        + " (tambahkan ke kamus_tambahan.txt jika keliru).");
+                        + (tokens.get(i).tags.contains("nprop") ? "nomina/nama" : "nomina"));
         }
         if (h.diterima) {
             StringJoiner sj = new StringJoiner("-");
