@@ -2,7 +2,6 @@ package spok;
 
 import java.util.Set;
 
-/** Satu kata hasil analisis leksikal: teks asli, himpunan kategori (terminal) yang mungkin, dan sumbernya. */
 public final class Kata {
     public final String teks;
     public final Set<String> tags;

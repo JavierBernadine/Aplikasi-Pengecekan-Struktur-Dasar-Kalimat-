@@ -9,12 +9,6 @@ import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/**
- * Analisis leksikal: memecah kalimat menjadi kata lalu menentukan himpunan kategori (terminal T)
- * tiap kata. Urutan: angka -> kamus -> huruf kapital (nama) -> reduplikasi -> klitik -> imbuhan -> tebakan.
- *
- * Catatan: tahap ini BUKAN bagian dari CFG; CFG bekerja pada terminal (kategori kata) yang dihasilkan di sini.
- */
 public final class Lexicon {
     private Lexicon() {}
 
@@ -84,7 +78,6 @@ public final class Lexicon {
         muatTambahan(Paths.get("kamus_tambahan.txt"));
     }
 
-    /** Muat kamus_tambahan.txt (format: kata = tag1, tag2). Diabaikan jika berkas tidak ada. */
     private static void muatTambahan(Path berkas) {
         if (!Files.isRegularFile(berkas)) return;
         try {
