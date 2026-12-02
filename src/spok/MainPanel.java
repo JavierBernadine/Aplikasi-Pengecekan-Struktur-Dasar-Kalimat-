@@ -9,7 +9,6 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
-/** Isi GUI sederhana: tab "Ringkasan" (statistik keberhasilan) dan tab "Cek" (deteksi struktur + proses langkah demi langkah). */
 public final class MainPanel extends JPanel {
     private static final Locale ID = Locale.forLanguageTag("id-ID");
     private static final Color HIJAU = new Color(0xD3F0D8), MERAH = new Color(0xF8D7DA), NETRAL = new Color(0xE9ECEF);
@@ -168,7 +167,7 @@ public final class MainPanel extends JPanel {
         return p;
     }
 
-    /** Label di tengah dengan lebar maksimum penuh, supaya teks yang berubah-ubah tidak terpotong oleh BoxLayout. */
+    
     private static JLabel rata(JLabel c) {
         c.setAlignmentX(Component.CENTER_ALIGNMENT);
         c.setHorizontalAlignment(SwingConstants.CENTER);

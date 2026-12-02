@@ -2,16 +2,6 @@ package spok;
 
 import java.util.*;
 
-/**
- * Definisi formal Context-Free Grammar (CFG):  G = (V, T, P, S)
- *
- *   V : himpunan variabel / non-terminal
- *   T : himpunan terminal (kategori kata hasil analisis leksikal)
- *   P : himpunan aturan produksi  A -> alpha   (R1 ... R53)
- *   S : simbol awal = KALIMAT
- *
- * Nama variabel, terminal, dan nomor aturan di sini SAMA dengan yang ada di LAPORAN.md.
- */
 public final class Grammar {
     private Grammar() {}
 

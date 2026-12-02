@@ -2,19 +2,7 @@ package spok;
 
 import java.util.*;
 
-/**
- * Mesin pengurai (parser) untuk grammar G = (V, T, P, S).
- *
- * Cara kerja = simulasi PDA nondeterministik yang ekuivalen dengan CFG (acceptance by empty stack):
- *   - Tumpukan awal berisi S (= KALIMAT).
- *   - Jika puncak tumpukan variabel A  : pop A, lalu push ruas kanan salah satu aturan A -> alpha
- *                                        (simbol paling kiri alpha menjadi puncak)   [aksi EXPAND]
- *   - Jika puncak tumpukan terminal a  : cocokkan dengan kata yang sedang dibaca; jika a termasuk
- *                                        kategori kata tsb, pop dan geser pembaca satu kata  [aksi MATCH]
- *   - Diterima jika seluruh kata terbaca DAN tumpukan kosong                            [aksi TERIMA]
- * Nondeterminisme diselesaikan dengan pencarian depth-first + backtracking (urutan aturan = urutan di P).
- * Ini sama dengan penurunan paling kiri (leftmost derivation).
- */
+
 public final class Parser {
     private Parser() {}
 
