@@ -98,7 +98,7 @@ public final class MainPanel extends JPanel {
 
         JPanel atas = new JPanel();
         atas.setLayout(new BoxLayout(atas, BoxLayout.Y_AXIS));
-        JLabel judul = rata(new JLabel("Ringkasan Sejak Aplikasi Dijalankan"));
+        JLabel judul = rata(new JLabel("Ringkasan"));
         judul.setFont(judul.getFont().deriveFont(Font.BOLD, 18f));
         lblMulai = rata(new JLabel());
         lblPersen = rata(new JLabel("0%"));
