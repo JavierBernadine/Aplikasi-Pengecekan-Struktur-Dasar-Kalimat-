@@ -61,12 +61,11 @@ public final class MainPanel extends JPanel {
     private boolean abaikanPilih;
     private final javax.swing.Timer timer;
 
-    // --- tab Ringkasan
     private JLabel lblMulai, lblPersen, lblTotal, lblValid, lblTolak, lblPola;
     private JProgressBar bar;
     private DefaultTableModel modelRiwayat;
 
-    // --- tab Cek
+    
     private JTextField txtKalimat;
     private JComboBox<String> cmbContoh;
     private JTextArea banner;
@@ -205,14 +204,12 @@ public final class MainPanel extends JPanel {
         }
     }
 
-    // =====================================================================================
-    //  TAB CEK
-    // =====================================================================================
+    
     private JPanel buatCek() {
         JPanel p = new JPanel(new BorderLayout(6, 6));
         p.setBorder(new EmptyBorder(8, 10, 8, 10));
 
-        // ---- baris input
+     
         JPanel baris = new JPanel(new BorderLayout(6, 0));
         baris.add(new JLabel("Kalimat:"), BorderLayout.WEST);
         txtKalimat = new JTextField();
@@ -238,7 +235,6 @@ public final class MainPanel extends JPanel {
         kanan.add(cmbContoh);
         baris.add(kanan, BorderLayout.EAST);
 
-        // ---- banner hasil
         banner = new JTextArea(3, 20);
         banner.setEditable(false);
         banner.setLineWrap(true);
@@ -259,7 +255,6 @@ public final class MainPanel extends JPanel {
         atas.add(sub, BorderLayout.CENTER);
         p.add(atas, BorderLayout.NORTH);
 
-        // ---- tabel hasil per kata
         modelKata = new DefaultTableModel(new String[]{"No", "Kata", "Kategori (terminal)", "Fungsi", "Sumber"}, 0) {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
@@ -279,9 +274,9 @@ public final class MainPanel extends JPanel {
             }
         });
         JScrollPane spKata = new JScrollPane(tblKata);
-        spKata.setBorder(BorderFactory.createTitledBorder("Hasil per kata: Subjek / Predikat / Objek / Keterangan"));
+        spKata.setBorder(BorderFactory.createTitledBorder("Hasil per kata"));
 
-        // ---- tabel langkah
+       
         modelLangkah = new DefaultTableModel(new String[]{"No", "Aksi", "Tumpukan (puncak di kiri)", "Sisa input", "Keterangan"}, 0) {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
@@ -323,7 +318,7 @@ public final class MainPanel extends JPanel {
         navInfo.add(txtInfo, BorderLayout.CENTER);
 
         JPanel panelLangkah = new JPanel(new BorderLayout());
-        panelLangkah.setBorder(BorderFactory.createTitledBorder("Proses mesin langkah demi langkah (simulasi PDA / penurunan paling kiri)"));
+        panelLangkah.setBorder(BorderFactory.createTitledBorder("Proses mesin langkah demi langkah / derivasi"));
         JPanel navWrap = new JPanel(new BorderLayout());
         navWrap.add(navInfo, BorderLayout.NORTH);
         panelLangkah.add(navWrap, BorderLayout.NORTH);
@@ -337,7 +332,7 @@ public final class MainPanel extends JPanel {
         treePanel = new TreePanel();
         JScrollPane spTree = new JScrollPane(treePanel);
         JPanel panelTree = new JPanel(new BorderLayout());
-        panelTree.setBorder(BorderFactory.createTitledBorder("Parse tree (kotak putus-putus = belum diekspansi, bingkai merah = simpul aktif)"));
+        panelTree.setBorder(BorderFactory.createTitledBorder("Parse tree"));
         panelTree.add(spTree, BorderLayout.CENTER);
         JPanel legenda = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 2));
         for (String k : new String[]{"S", "P", "O", "K"}) {
@@ -352,7 +347,7 @@ public final class MainPanel extends JPanel {
         JList<String> lst = new JList<>(modelStack);
         lst.setFont(new Font(Font.MONOSPACED, Font.BOLD, 14));
         JScrollPane spStack = new JScrollPane(lst);
-        spStack.setBorder(BorderFactory.createTitledBorder("Isi tumpukan (stack): puncak di atas"));
+        spStack.setBorder(BorderFactory.createTitledBorder("stack "));
 
         JSplitPane kananSplit = new JSplitPane(JSplitPane.VERTICAL_SPLIT, panelTree, spStack);
         kananSplit.setResizeWeight(0.75);
@@ -383,9 +378,6 @@ public final class MainPanel extends JPanel {
         }
     }
 
-    // =====================================================================================
-    //  LOGIKA CEK
-    // =====================================================================================
     private void cek() {
         timerBerhenti();
         String teks = txtKalimat.getText().trim();
@@ -476,8 +468,6 @@ public final class MainPanel extends JPanel {
         treePanel.setPohon(Parser.bangunPohon(hasil.langkah, i), l.aktif);
     }
 
-
-    // ---- animasi otomatis
     private void togglePutar() {
         if (hasil == null) return;
         if (timer.isRunning()) { timerBerhenti(); return; }
